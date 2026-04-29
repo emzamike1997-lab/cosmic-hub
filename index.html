@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AniVerse — Your Anime Universe</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Zen+Kaku+Gothic+New:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0e0b1f;
+    --paper: #fdf6ec;
+    --sakura: #f2a7c3;
+    --indigo: #2d2b8f;
+    --gold: #e8a820;
+    --muted: #8b7fa8;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 2rem;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 20% 50%, #1a0a3d 0%, #0e0b1f 60%),
+                radial-gradient(ellipse at 80% 20%, #2d0a3a 0%, transparent 50%);
+    z-index: 0;
+  }
+
+  /* Floating sakura petals */
+  .petals {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  }
+  .petal {
+    position: absolute;
+    width: 12px; height: 12px;
+    background: var(--sakura);
+    border-radius: 0 80% 0 80%;
+    opacity: 0.35;
+    animation: fall linear infinite;
+  }
+  .petal:nth-child(1)  { left: 10%; animation-duration: 12s; animation-delay: 0s;   width: 8px;  height: 8px; }
+  .petal:nth-child(2)  { left: 25%; animation-duration: 9s;  animation-delay: 2s;   width: 14px; height: 14px; opacity: .2; }
+  .petal:nth-child(3)  { left: 42%; animation-duration: 14s; animation-delay: 5s; }
+  .petal:nth-child(4)  { left: 60%; animation-duration: 10s; animation-delay: 1s;   opacity: .45; }
+  .petal:nth-child(5)  { left: 75%; animation-duration: 11s; animation-delay: 7s;   width: 10px; height: 10px; }
+  .petal:nth-child(6)  { left: 88%; animation-duration: 8s;  animation-delay: 3s;   opacity: .25; }
+  .petal:nth-child(7)  { left: 5%;  animation-duration: 16s; animation-delay: 9s;   width: 6px; height: 6px; opacity: .5; }
+  .petal:nth-child(8)  { left: 55%; animation-duration: 13s; animation-delay: 4s;   opacity: .3; }
+
+  @keyframes fall {
+    0%   { transform: translateY(-60px) rotate(0deg); opacity: 0; }
+    10%  { opacity: .4; }
+    90%  { opacity: .3; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* Decorative lines */
+  .deco-lines {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    overflow: hidden;
+  }
+  .deco-lines::before {
+    content: '';
+    position: absolute;
+    top: -40%; left: 50%;
+    width: 1px; height: 80%;
+    background: linear-gradient(to bottom, transparent, var(--sakura) 40%, transparent);
+    opacity: .15;
+    transform: rotate(20deg);
+  }
+  .deco-lines::after {
+    content: '';
+    position: absolute;
+    top: 10%; right: 15%;
+    width: 160px; height: 160px;
+    border: 1px solid var(--indigo);
+    border-radius: 50%;
+    opacity: .2;
+    animation: spin 30s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    max-width: 780px;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: .75rem;
+    letter-spacing: .35em;
+    text-transform: uppercase;
+    color: var(--sakura);
+    border: 1px solid rgba(242,167,195,.3);
+    padding: .35rem 1.1rem;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+    animation: fadeUp .8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    line-height: 1.05;
+    color: var(--paper);
+    animation: fadeUp .9s ease .1s both;
+    text-shadow: 0 0 80px rgba(242,167,195,.2);
+  }
+  .hero-title span { color: var(--sakura); }
+
+  .hero-sub {
+    margin: 1.5rem auto 0;
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 480px;
+    line-height: 1.7;
+    font-weight: 300;
+    animation: fadeUp 1s ease .2s both;
+  }
+
+  .hero-cta {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    margin-top: 2.5rem;
+    animation: fadeUp 1s ease .35s both;
+  }
+
+  .btn-primary {
+    background: var(--sakura);
+    color: var(--ink);
+    border: none;
+    padding: .85rem 2.2rem;
+    border-radius: 100px;
+    font-family: inherit;
+    font-size: .95rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: .04em;
+    transition: transform .2s, box-shadow .2s;
+    text-decoration: none;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(242,167,195,.3); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--paper);
+    border: 1px solid rgba(253,246,236,.25);
+    padding: .85rem 2.2rem;
+    border-radius: 100px;
+    font-family: inherit;
+    font-size: .95rem;
+    cursor: pointer;
+    letter-spacing: .04em;
+    transition: border-color .2s, background .2s;
+    text-decoration: none;
+  }
+  .btn-ghost:hover { border-color: var(--sakura); background: rgba(242,167,195,.07); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    z-index: 2; display: flex; flex-direction: column; align-items: center; gap: .5rem;
+    opacity: .5; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase;
+    animation: fadeUp 1s ease .6s both;
+  }
+  .scroll-hint::after {
+    content: '';
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--paper), transparent);
+    animation: drip 1.6s ease-in-out infinite;
+  }
+  @keyframes drip {
+    0%, 100% { transform: scaleY(1) translateY(0); }
+    50% { transform: scaleY(.6) translateY(6px); opacity: .4; }
+  }
+
+  /* SECTION SHARED */
+  section { padding: 6rem 2rem; }
+  .section-label {
+    font-size: .7rem;
+    letter-spacing: .4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+
+  /* GENRES */
+  .genres {
+    background: #0b0819;
+  }
+  .genres-inner { max-width: 1100px; margin: auto; }
+  .genres-header { text-align: center; margin-bottom: 3.5rem; }
+  .genres-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.25rem;
+  }
+  .genre-card {
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 16px;
+    padding: 1.8rem 1.5rem;
+    cursor: pointer;
+    transition: border-color .25s, transform .25s, background .25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .genre-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--glow);
+    opacity: 0;
+    transition: opacity .3s;
+    border-radius: inherit;
+  }
+  .genre-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,.18); }
+  .genre-card:hover::before { opacity: .08; }
+
+  .genre-icon { font-size: 2rem; margin-bottom: .75rem; display: block; }
+  .genre-name { font-size: 1rem; font-weight: 700; margin-bottom: .4rem; }
+  .genre-count { font-size: .8rem; color: var(--muted); }
+
+  /* FEATURED */
+  .featured { background: var(--ink); }
+  .featured-inner { max-width: 1100px; margin: auto; }
+  .featured-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem;
+  }
+  .featured-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+  .anime-card {
+    border-radius: 16px;
+    overflow: hidden;
+    background: #15112b;
+    border: 1px solid rgba(255,255,255,.06);
+    transition: transform .3s, box-shadow .3s;
+    cursor: pointer;
+  }
+  .anime-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+  .anime-card-thumb {
+    height: 200px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .anime-card-thumb .badge {
+    position: absolute; top: .75rem; right: .75rem;
+    background: var(--gold);
+    color: #1a0a00;
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    padding: .25rem .65rem;
+    border-radius: 100px;
+    text-transform: uppercase;
+  }
+  .anime-card-body { padding: 1.2rem; }
+  .anime-title { font-weight: 700; font-size: 1rem; margin-bottom: .35rem; }
+  .anime-meta { font-size: .8rem; color: var(--muted); display: flex; gap: .75rem; align-items: center; }
+  .star { color: var(--gold); }
+
+  /* STATS */
+  .stats {
+    background: linear-gradient(135deg, #1a0a3d 0%, #0b0819 100%);
+    text-align: center;
+  }
+  .stats-inner { max-width: 900px; margin: auto; }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  .stat-num {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    color: var(--sakura);
+    line-height: 1;
+  }
+  .stat-label { font-size: .85rem; color: var(--muted); margin-top: .5rem; letter-spacing: .1em; }
+
+  /* CTA BANNER */
+  .cta-banner {
+    background: var(--ink);
+    text-align: center;
+  }
+  .cta-banner-inner {
+    max-width: 640px; margin: auto;
+    border: 1px solid rgba(242,167,195,.2);
+    border-radius: 24px;
+    padding: 4rem 2rem;
+    background: radial-gradient(ellipse at center, rgba(45,43,143,.35) 0%, transparent 70%);
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-banner-inner::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%; transform: translateX(-50%);
+    width: 200px; height: 200px;
+    background: var(--sakura);
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: .1;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 2.5rem;
+    background: rgba(14,11,31,.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255,255,255,.05);
+  }
+  .nav-logo {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.2rem;
+    color: var(--paper);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--sakura); }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: .88rem;
+    letter-spacing: .05em;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--paper); }
+
+  /* FOOTER */
+  footer {
+    background: #07050f;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,.05);
+    color: var(--muted);
+    font-size: .8rem;
+    letter-spacing: .05em;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Ani<span>Verse</span></a>
+  <ul class="nav-links">
+    <li><a href="#genres">Genres</a></li>
+    <li><a href="#featured">Featured</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <a href="#" class="btn-primary" style="padding:.6rem 1.4rem;font-size:.82rem;">Sign Up</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="deco-lines"></div>
+  <div class="petals">
+    <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+    <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+    <div class="petal"></div><div class="petal"></div>
+  </div>
+  <div class="hero-content">
+    <span class="eyebrow">✦ Your Anime Universe ✦</span>
+    <h1 class="hero-title">Step Into<br>Another <span>World</span></h1>
+    <p class="hero-sub">Stream thousands of anime series and films — from timeless classics to the latest seasonal hits.</p>
+    <div class="hero-cta">
+      <a href="#" class="btn-primary">Start Watching Free</a>
+      <a href="#featured" class="btn-ghost">Explore Titles</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- GENRES -->
+<section class="genres" id="genres">
+  <div class="genres-inner">
+    <div class="genres-header">
+      <p class="section-label">Browse by mood</p>
+      <h2 class="section-title">Every genre.<br>Every feeling.</h2>
+    </div>
+    <div class="genres-grid">
+      <div class="genre-card" style="--glow: #e8a820;">
+        <span class="genre-icon">⚔️</span>
+        <div class="genre-name">Action</div>
+        <div class="genre-count">2,840 titles</div>
+      </div>
+      <div class="genre-card" style="--glow: #f2a7c3;">
+        <span class="genre-icon">🌸</span>
+        <div class="genre-name">Romance</div>
+        <div class="genre-count">1,620 titles</div>
+      </div>
+      <div class="genre-card" style="--glow: #7b68ee;">
+        <span class="genre-icon">🧠</span>
+        <div class="genre-name">Psychological</div>
+        <div class="genre-count">980 titles</div>
+      </div>
+      <div class="genre-card" style="--glow: #5bc8af;">
+        <span class="genre-icon">🐉</span>
+        <div class="genre-name">Fantasy</div>
+        <div class="genre-count">3,100 titles</div>
+      </div>
+      <div class="genre-card" style="--glow: #ff7043;">
+        <span class="genre-icon">😂</span>
+        <div class="genre-name">Comedy</div>
+        <div class="genre-count">1,440 titles</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED -->
+<section class="featured" id="featured">
+  <div class="featured-inner">
+    <div class="featured-header">
+      <div>
+        <p class="section-label">Now Trending</p>
+        <h2 class="section-title">Featured Titles</h2>
+      </div>
+      <a href="#" class="btn-ghost" style="white-space:nowrap;">View All →</a>
+    </div>
+    <div class="featured-cards">
+
+      <div class="anime-card">
+        <div class="anime-card-thumb" style="background: linear-gradient(135deg,#1a0a3d,#4a1560);">
+          🌙
+          <span class="badge">New</span>
+        </div>
+        <div class="anime-card-body">
+          <div class="anime-title">Hollow Moon Chronicles</div>
+          <div class="anime-meta"><span class="star">★</span> 9.2 · 24 eps · Fantasy</div>
+        </div>
+      </div>
+
+      <div class="anime-card">
+        <div class="anime-card-thumb" style="background: linear-gradient(135deg,#0a2040,#1a4060);">
+          🌊
+          <span class="badge">Popular</span>
+        </div>
+        <div class="anime-card-body">
+          <div class="anime-title">Tides of Eternity</div>
+          <div class="anime-meta"><span class="star">★</span> 8.8 · 12 eps · Adventure</div>
+        </div>
+      </div>
+
+      <div class="anime-card">
+        <div class="anime-card-thumb" style="background: linear-gradient(135deg,#3d0a1a,#6b1040);">
+          ⚔️
+        </div>
+        <div class="anime-card-body">
+          <div class="anime-title">Blade of a Thousand Suns</div>
+          <div class="anime-meta"><span class="star">★</span> 9.5 · 48 eps · Action</div>
+        </div>
+      </div>
+
+      <div class="anime-card">
+        <div class="anime-card-thumb" style="background: linear-gradient(135deg,#0a3d20,#1a6040);">
+          🌿
+          <span class="badge">Top Pick</span>
+        </div>
+        <div class="anime-card-body">
+          <div class="anime-title">Spirit of the Verdant Vale</div>
+          <div class="anime-meta"><span class="star">★</span> 8.6 · 13 eps · Slice of Life</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats" id="about">
+  <div class="stats-inner">
+    <p class="section-label">By the numbers</p>
+    <h2 class="section-title">A universe of stories</h2>
+    <div class="stats-grid">
+      <div>
+        <div class="stat-num">10K+</div>
+        <div class="stat-label">Titles in library</div>
+      </div>
+      <div>
+        <div class="stat-num">4M</div>
+        <div class="stat-label">Active watchers</div>
+      </div>
+      <div>
+        <div class="stat-num">120+</div>
+        <div class="stat-label">Studios partnered</div>
+      </div>
+      <div>
+        <div class="stat-num">50</div>
+        <div class="stat-label">Languages</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="cta-banner-inner">
+    <p class="section-label">Ready?</p>
+    <h2 class="section-title" style="margin-bottom:1rem;">Your next obsession<br>is waiting</h2>
+    <p style="color:var(--muted);font-weight:300;margin-bottom:2rem;font-size:.95rem;">Join millions of fans. Cancel anytime.</p>
+    <a href="#" class="btn-primary" style="font-size:1rem;padding:1rem 2.8rem;">Get Started Free</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 AniVerse · Made with 🌸 for anime fans everywhere
+</footer>
+
+</body>
+</html>
